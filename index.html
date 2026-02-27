@@ -92,8 +92,9 @@
         .panel:hover:not(.active) { flex: 1.3; filter: brightness(1) contrast(1.1) grayscale(0%); }
         .panel.active { flex: 100 !important; cursor: none; overflow-y: auto; overflow-x: hidden; filter: brightness(1) contrast(1) grayscale(0%) !important; }
 
+        /* Modified: Raised the original text so it is not blocked by the bottom bar */
         .panel-cover {
-            position: absolute; bottom: 4rem; left: 3rem; right: 3rem; z-index: 2;
+            position: absolute; bottom: calc(12vh + 4rem); left: 3rem; right: 3rem; z-index: 2;
             display: flex; flex-direction: column; align-items: flex-start;
             transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
         }
@@ -103,6 +104,97 @@
         .cover-meta { font-family: 'Inter', sans-serif; margin-top: 1.5rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transform: translateY(10px); transition: opacity 0.4s ease, transform 0.4s ease; }
         .panel:hover .cover-meta { opacity: 0.8; transform: translateY(0); }
 
+        /* ================= FOURTH PROJECT (BOTTOM BAR & STUNNING FEEDBACK) ================= */
+        #bottom-project {
+            position: fixed; bottom: 0; left: 0; width: 100vw; height: 12vh;
+            background: rgba(10, 10, 31, 0.95); /* Deep purple blue (from image) */
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(135, 135, 255, 0.2); /* Bright purple border */
+            z-index: 90; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; cursor: none;
+            transition: height 0.8s cubic-bezier(0.85, 0, 0.15, 1), transform 0.8s cubic-bezier(0.85, 0, 0.15, 1), background 0.8s ease;
+        }
+
+        /* Abstract Home Feedback: Particle Grid & Glint */
+        #bottom-project::before, #bottom-project::after {
+            content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+            opacity: 0; transition: opacity 1s ease;
+        }
+        #bottom-project::before {
+            background: radial-gradient(circle at 50% 150%, rgba(135, 135, 255, 0.4) 0%, rgba(10, 10, 31, 0) 70%); /* Strong outward purple bloom */
+        }
+        #bottom-project::after {
+            background-image: radial-gradient(rgba(135, 135, 255, 0.2) 1px, transparent 1px); /* Bright purple particle grid */
+            background-size: 20px 20px;
+        }
+
+        #bottom-project:hover:not(.active)::before, #bottom-project:hover:not(.active)::after { opacity: 1; }
+        #bottom-project:hover:not(.active) { height: 18vh; background: #1A1A40; /* Lighter purple from image */ }
+
+        .bp-preview {
+            position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center;
+            transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+            pointer-events: none;
+        }
+        
+        .bp-title {
+            font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1.1rem;
+            letter-spacing: 0.25em; text-transform: uppercase; color: #fff;
+            display: flex; align-items: center; gap: 1rem;
+            transition: letter-spacing 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), text-shadow 0.8s ease;
+        }
+        
+        /* Stunning flow glint for title */
+        #bottom-project:hover:not(.active) .bp-title {
+            letter-spacing: 0.5em; transform: translateY(-5px);
+            text-shadow: 0 0 10px rgba(135, 135, 255, 0.8), 0 0 20px rgba(135, 135, 255, 0.4);
+        }
+
+        .bp-title span { font-size: 0.75rem; opacity: 0.4; letter-spacing: 0.1em; font-family: 'Inter', sans-serif; font-weight: 400; }
+        
+        .bp-subtitle {
+            font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
+            font-size: 1.3rem; color: rgba(135, 135, 255, 0.7); margin-top: 0.5rem;
+            opacity: 0; transform: translateY(15px) scale(0.9);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        #bottom-project:hover:not(.active) .bp-subtitle { opacity: 1; transform: translateY(0) scale(1); }
+
+        /* Click Wave Particle (non-AI) */
+        .bp-click-wave {
+            position: absolute; border: 2px solid rgba(135, 135, 255, 0.8);
+            border-radius: 50%; pointer-events: none; z-index: 5;
+            transform: translate(-50%, -50%) scale(0); opacity: 1;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease;
+        }
+        .bp-click-wave.active { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+
+
+        /* Active State of Bottom Project: Deep Purple Theme Content */
+        #bottom-project.active { height: 100vh; background: #111133; z-index: 150; border-top-color: transparent; overflow-y: auto; overflow-x: hidden; }
+        #bottom-project.active .bp-preview { opacity: 0; transform: translateY(-40px); }
+
+        /* Specific container for the bottom project's content */
+        #bp-content-container {
+            width: 100vw; min-height: 100vh; padding: 0; position: absolute; top: 0; left: 0; z-index: 2;
+            opacity: 0; visibility: hidden; display: flex; flex-direction: column;
+            transition: opacity 0.8s ease 0.4s, visibility 0s 0.4s;
+        }
+        #bottom-project.active #bp-content-container { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.6s, visibility 0s 0s; }
+
+
+        /* ================= UNIVERSAL CONTENT STYLES (PURPLE THEME) ================= */
+        /* Editorial Section specific for Purple Theme: Text is mostly bright purple from image */
+        #bp-content-container .editorial-text, 
+        #bp-content-container .editorial-text h3,
+        #bp-content-container .editorial-text .role-meta {
+            color: rgba(135, 135, 255, 0.9);
+        }
+        #bp-content-container .hero-massive-title {
+            mix-blend-mode: luminosity; color: rgba(135, 135, 255, 0.6);
+        }
+
         .content-container {
             width: 100vw; min-height: 100vh; padding: 0; position: relative; z-index: 2;
             opacity: 0; visibility: hidden; display: flex; flex-direction: column;
@@ -110,10 +202,7 @@
         }
         .panel.active .content-container { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.6s, visibility 0s 0s; }
 
-        .hero-section {
-            width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
-            position: relative; overflow: hidden;
-        }
+        .hero-section { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
         
         .hero-massive-title {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -123,14 +212,21 @@
         .panel[data-theme="cognitive"] .hero-massive-title { font-size: 16vw; font-weight: 300; font-style: italic; }
         .panel[data-theme="projection"] .hero-massive-title { font-family: 'Inter', sans-serif; font-size: 9.5vw; font-weight: 300; line-height: 0.9; text-transform: uppercase; letter-spacing: -0.04em; top: 58%; }
 
+        /* Critical: HERO MEDIA WRAPPER for Purple Theme: Contain Images, Fill Background */
+        #bp-content-container .hero-media-wrapper { width: 55vw; height: 75vh; }
+        #bp-content-container .hero-media-wrapper img { object-fit: contain; } /* No cropping, original aspect */
+
         .hero-media-wrapper { width: 55vw; height: 75vh; position: relative; overflow: hidden; }
         .hero-media-wrapper::after {
             content: ''; position: absolute; inset: 0; background: #050505; z-index: 2;
             transform-origin: top; transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1) 0.5s;
         }
-        .panel.active .hero-media-wrapper::after { transform: scaleY(0); }
+        #bp-content-container .hero-media-wrapper::after { background: #111133; } /* Purple hero reveal */
+
+        .panel.active .hero-media-wrapper::after, #bottom-project.active .hero-media-wrapper::after { transform: scaleY(0); }
         .hero-media-wrapper img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 2s ease; }
-        .panel.active .hero-media-wrapper img { transform: scale(1); }
+        
+        .panel.active .hero-media-wrapper img, #bottom-project.active .hero-media-wrapper img { transform: scale(1); }
 
         .editorial-section { padding: 20vh 8vw; position: relative; display: flex; flex-direction: column; gap: 20vh; }
         .editorial-block { display: grid; grid-template-columns: 5fr 7fr; gap: 10vw; align-items: center; }
@@ -149,22 +245,30 @@
             content: ''; position: absolute; inset: 0; background: #050505; z-index: 2;
             transform-origin: right; transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
         }
+        #bp-content-container .reveal-img::after { background: #111133; } /* Purple section reveal */
+
         .reveal-img.visible::after { transform: scaleX(0); }
         .reveal-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.05); transition: transform 1.4s ease; }
+        
+        /* Critical: Keep images original aspect ratio, fill background with purple */
+        #bp-content-container .reveal-img img { object-fit: contain; } /* No cropping, original aspect */
+
         .reveal-img.visible img { transform: scale(1); }
         
         .size-tall { height: 80vh; }
         .size-wide { height: 50vh; width: 110%; margin-left: -5%; }
+        .size-square { height: 50vh; width: 100%; }
+
+        /* Special Grid for the 4th project */
+        .dual-img-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; width: 100%; }
+        .dual-img-grid .reveal-img:nth-child(1) { transform: translateY(80px); }
 
         .reveal-video {
             position: relative; overflow: hidden; background: #000;
             width: 100vw; height: 90vh; 
             margin-left: -8vw; margin-top: 10vh;
             border-radius: 0;
-            transition: width 1.2s cubic-bezier(0.77, 0, 0.175, 1),
-                        height 1.2s cubic-bezier(0.77, 0, 0.175, 1),
-                        margin-left 1.2s cubic-bezier(0.77, 0, 0.175, 1),
-                        border-radius 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+            transition: width 1.2s cubic-bezier(0.77, 0, 0.175, 1), height 1.2s cubic-bezier(0.77, 0, 0.175, 1), margin-left 1.2s cubic-bezier(0.77, 0, 0.175, 1), border-radius 1.2s cubic-bezier(0.77, 0, 0.175, 1);
         }
         
         .reveal-video::after {
@@ -173,23 +277,12 @@
         }
         .reveal-video.visible::after { transform: scaleX(0); }
 
-        .reveal-video.is-playing {
-            width: 100%; 
-            margin-left: 0; 
-            height: 47.25vw; 
-            border-radius: 4px; 
-            border: 1px solid rgba(255,255,255,0.08);
-        }
+        .reveal-video.is-playing { width: 100%; margin-left: 0; height: 47.25vw; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
 
-        .reveal-video video {
-            width: 100%; height: 100%; object-fit: cover;
-            position: absolute; top: 0; left: 0; z-index: 1;
-            outline: none; border: none;
-        }
+        .reveal-video video { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 1; outline: none; border: none; }
 
         .video-overlay {
-            position: absolute; inset: 0; z-index: 5;
-            background: rgba(0, 0, 0, 0.2);
+            position: absolute; inset: 0; z-index: 5; background: rgba(0, 0, 0, 0.2);
             display: flex; align-items: center; justify-content: center;
             cursor: none; transition: opacity 0.6s ease;
         }
@@ -201,11 +294,7 @@
             border-radius: 40px; backdrop-filter: blur(4px);
             transition: background 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
         }
-        .video-overlay:hover span { 
-            background: rgba(255,255,255,0.1); 
-            border-color: rgba(255,255,255,0.6); 
-            transform: scale(1.05);
-        }
+        .video-overlay:hover span { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.6); transform: scale(1.05); }
 
         .reveal-text { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
         .reveal-text.visible { opacity: 1; transform: translateY(0); }
@@ -224,6 +313,25 @@
             .author-statement { font-size: 1.5rem; }
             .cursor-outer, .cursor-inner { display: none; } 
             body, html { cursor: auto; }
+            
+            #bottom-project { height: 10vh; }
+            #bottom-project:hover:not(.active) { height: 10vh; background: #111133; }
+            #bottom-project:hover:not(.active) .bp-title { letter-spacing: 0.25em; transform: translateY(0); text-shadow: none; }
+            
+            .dual-img-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .dual-img-grid .reveal-img:nth-child(1) { transform: translateY(0); }
+            .size-square { height: 40vh; }
+            
+            .size-tall { height: 60vh; }
+            .size-wide { height: 35vh; }
+            
+            .hero-massive-title { font-size: 11vw; top: 60%; }
+            #bp-content-container .hero-massive-title { top: 60%; }
+            #bp-content-container .hero-media-wrapper { width: 80vw; height: 50vh; }
+            
+            .bp-title { font-size: 1rem; letter-spacing: 0.15em; }
+            .bp-subtitle { display: none; }
+            .panel-cover { bottom: calc(10vh + 2rem); }
         }
     </style>
 </head>
@@ -249,7 +357,6 @@
 <button id="close-btn" class="hover-target" onclick="closeAll()">— Back to Index</button>
 
 <div class="gallery-container" id="gallery">
-
     <div class="panel hover-target" data-theme="instruments" onclick="openPanel(this)">
         <img src="images/inst-hero.jpg" class="panel-bg" alt="">
         <div class="panel-cover">
@@ -260,9 +367,7 @@
         <div class="content-container">
             <div class="hero-section">
                 <div class="hero-massive-title">Resonating<br>Antiquity</div>
-                <div class="hero-media-wrapper">
-                    <img src="images/inst-hero.jpg" alt="Hero">
-                </div>
+                <div class="hero-media-wrapper"><img src="images/inst-hero.jpg" alt="Hero"></div>
             </div>
             
             <div class="editorial-section">
@@ -272,15 +377,11 @@
                         <span class="role-meta">Designer, Developer & Author</span>
                         <p>Integrating historical musicology research with interactive design, developed an immersive audiovisual interaction prototype for endangered ancient instruments (Bronze Drum, Bianzhong, Guqin). Utilized MediaPipe for real-time hand tracking and GSAP to create fluid interactive visuals, recontextualizing ancient sonic traditions within a contemporary pop culture framework. This created user-validated visual aesthetics and auditory experiences to revitalize traditional culture and strengthen intergenerational emotional connections.</p>
                     </div>
-                    <div class="reveal-img size-tall hover-target">
-                        <img src="images/inst-img1.jpeg" alt="Prototype">
-                    </div>
+                    <div class="reveal-img size-tall hover-target"><img src="images/inst-img1.jpeg" alt="Prototype"></div>
                 </div>
 
                 <div class="editorial-block reverse">
-                    <div class="reveal-img size-wide hover-target">
-                        <img src="images/inst-img2.jpg" alt="Testing">
-                    </div>
+                    <div class="reveal-img size-wide hover-target"><img src="images/inst-img2.jpg" alt="Testing"></div>
                     <div class="editorial-text reveal-text">
                         <h3>Independent Research</h3>
                         <span class="role-meta">Under the supervision of Prof. Lorie Loeb, Dartmouth College</span>
@@ -289,9 +390,7 @@
                 </div>
 
                 <div class="reveal-video hover-target">
-                    <div class="video-overlay" onclick="playCustomVideo(this)">
-                        <span>[ Play Demonstration ]</span>
-                    </div>
+                    <div class="video-overlay" onclick="playCustomVideo(this)"><span>[ Play Demonstration ]</span></div>
                     <video poster="images/inst-full.jpg" src="https://dfm5aqlsl5ni8okg.public.blob.vercel-storage.com/inst-video.mp4" playsinline preload="metadata"></video>
                 </div>
             </div>
@@ -308,9 +407,7 @@
         <div class="content-container">
             <div class="hero-section">
                 <div class="hero-massive-title">The Absent<br>Present</div>
-                <div class="hero-media-wrapper">
-                    <img src="images/cog-hero.jpg" alt="Hero">
-                </div>
+                <div class="hero-media-wrapper"><img src="images/cog-hero.jpg" alt="Hero"></div>
             </div>
             
             <div class="editorial-section">
@@ -320,15 +417,11 @@
                         <span class="role-meta">Designer, Developer & Writer</span>
                         <p>Designed and developed a suspense-driven narrative serious game centered on an unreliable narrator—a protagonist searching for his “missing” wife. This journey not only embodies metaphors of fragmented memory and time, but also serves as a narrative medium to reveal the chaotic and hostile reality confronting dementia patients. It explores the phenomenology of dementia and its associated systemic stigma, leveraging narrative empathy to interrogate systemic discrimination and elevate a personal tragedy into a wider critique of how society marginalizes vulnerable groups.</p>
                     </div>
-                    <div class="reveal-img size-tall hover-target">
-                        <img src="images/cog-img1.jpg" alt="Gameplay">
-                    </div>
+                    <div class="reveal-img size-tall hover-target"><img src="images/cog-img1.jpg" alt="Gameplay"></div>
                 </div>
 
                 <div class="editorial-block reverse">
-                    <div class="reveal-img size-wide hover-target">
-                        <img src="images/cog-img2.jpg" alt="Empathy">
-                    </div>
+                    <div class="reveal-img size-wide hover-target"><img src="images/cog-img2.jpg" alt="Empathy"></div>
                     <div class="editorial-text reveal-text">
                         <h3>Empathy Mechanism</h3>
                         <span class="role-meta">High-contrast visual style</span>
@@ -337,9 +430,7 @@
                 </div>
 
                 <div class="reveal-video hover-target">
-                    <div class="video-overlay" onclick="playCustomVideo(this)">
-                        <span>[ Play Demonstration ]</span>
-                    </div>
+                    <div class="video-overlay" onclick="playCustomVideo(this)"><span>[ Play Demonstration ]</span></div>
                     <video poster="images/cog-full.jpg" src="https://dfm5aqlsl5ni8okg.public.blob.vercel-storage.com/cog-video.mp4" playsinline preload="metadata"></video>
                 </div>
             </div>
@@ -356,9 +447,7 @@
         <div class="content-container">
             <div class="hero-section">
                 <div class="hero-massive-title">Signal<br>To Noise</div>
-                <div class="hero-media-wrapper">
-                    <img src="images/proj-hero.jpg" alt="Hero">
-                </div>
+                <div class="hero-media-wrapper"><img src="images/proj-hero.jpg" alt="Hero"></div>
             </div>
             
             <div class="editorial-section">
@@ -368,15 +457,11 @@
                         <span class="role-meta">Creator, Visual & Sound Designer</span>
                         <p>Explored the “linguistic ecology” of endangered dialects by engineering a projection mapping system where historical dialect scripts flow, undulate, and overlap into unrecognizable shadows, visually representing the dissolution of dialects under the pressures of cultural homogenization. Constructed audio narratives that transition from ancient dialect poetry to chaotic electromagnetic noise, demonstrating the deterioration of rich cultural sound signals into meaningless static.</p>
                     </div>
-                    <div class="reveal-img size-tall hover-target">
-                        <img src="images/proj-img1.png" alt="System">
-                    </div>
+                    <div class="reveal-img size-tall hover-target"><img src="images/proj-img1.png" alt="System"></div>
                 </div>
 
                 <div class="editorial-block reverse">
-                    <div class="reveal-img size-wide hover-target">
-                        <img src="images/proj-img2.png" alt="Visuals">
-                    </div>
+                    <div class="reveal-img size-wide hover-target"><img src="images/proj-img2.png" alt="Visuals"></div>
                     <div class="editorial-text reveal-text">
                         <h3>Environmental Experience</h3>
                         <span class="role-meta">Physical layouts & Audiovisual systems</span>
@@ -385,15 +470,70 @@
                 </div>
 
                 <div class="reveal-video hover-target">
-                    <div class="video-overlay" onclick="playCustomVideo(this)">
-                        <span>[ Play Demonstration ]</span>
-                    </div>
+                    <div class="video-overlay" onclick="playCustomVideo(this)"><span>[ Play Demonstration ]</span></div>
                     <video poster="images/proj-full.png" src="https://dfm5aqlsl5ni8okg.public.blob.vercel-storage.com/proj-video.mp4" playsinline preload="metadata"></video>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
+<div id="bottom-project" class="hover-target" onclick="openBottomProject(event)">
+    <div class="bp-click-wave" id="bp-click-wave"></div>
+
+    <div class="bp-preview">
+        <div class="bp-title"><span>[ 04 ]</span> Hybrid Joy</div>
+        <div class="bp-subtitle">A Speculative Biosphere of Connection</div>
+    </div>
+
+    <div id="bp-content-container">
+        <div class="hero-section">
+            <div class="hero-massive-title" style="font-family: 'Syne', sans-serif; font-size: 11vw; font-weight: 800; letter-spacing: -0.02em;">Hybrid<br>Joy</div>
+            <div class="hero-media-wrapper">
+                <img src="images/hybrid-img1.jpg" alt="Hybrid Joy Concept">
+            </div>
+        </div>
+        
+        <div class="editorial-section">
+            <div class="editorial-block">
+                <div class="editorial-text reveal-text">
+                    <h3 style="font-family: 'Syne', sans-serif; font-weight: 600;">Participatory Design</h3>
+                    <span class="role-meta">Experimental Research</span>
+                    <p>Orchestrated a 3-month participatory design experiment, interviewing random trios weekly to capture their unique sources of joy—from organic forms to cherished objects.</p>
+                </div>
+                <div class="reveal-img size-tall hover-target">
+                    <img src="images/hybrid-img2.jpg" alt="Research Process">
+                </div>
+            </div>
+
+            <div class="editorial-block reverse">
+                <div class="reveal-img size-wide hover-target">
+                    <img src="images/hybrid-img3.jpg" alt="Synthesized Forms">
+                </div>
+                <div class="editorial-text reveal-text">
+                    <h3 style="font-family: 'Syne', sans-serif; font-weight: 600;">Speculative Lifeforms</h3>
+                    <span class="role-meta">Visual Synthesis</span>
+                    <p>Synthesized these disparate inputs into innovative "speculative lifeforms." The resulting physical exhibition presented these visually rich creatures as a new language for collective healing, reconstructing human connections.</p>
+                </div>
+            </div>
+
+            <div class="editorial-block">
+                <div class="editorial-text reveal-text">
+                    <h3 style="font-family: 'Syne', sans-serif; font-weight: 600;">Collective Healing</h3>
+                    <span class="role-meta">Social Reflection</span>
+                    <p>The work reflects a deep societal desire for connection, exploring how sharing and restructuring joy can create new forms of psychological support and healing practices in a high-stress era.</p>
+                </div>
+                <div class="dual-img-grid">
+                    <div class="reveal-img size-square hover-target">
+                        <img src="images/hybrid-img4.jpg" alt="Exhibition Detail 1">
+                    </div>
+                    <div class="reveal-img size-square hover-target">
+                        <img src="images/hybrid-img5.jpg" alt="Exhibition Detail 2">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -434,12 +574,9 @@
         overlayElement.style.pointerEvents = 'none';
         
         wrapper.classList.add('is-playing');
-        
         video.play();
 
-        setTimeout(() => {
-            video.setAttribute('controls', 'true');
-        }, 1200);
+        setTimeout(() => { video.setAttribute('controls', 'true'); }, 1200);
     }
 
     function pauseAllVideos() {
@@ -457,40 +594,30 @@
             overlay.style.pointerEvents = 'auto';
         });
 
-        wrappers.forEach(wrapper => {
-            wrapper.classList.remove('is-playing');
-        });
+        wrappers.forEach(wrapper => { wrapper.classList.remove('is-playing'); });
     }
 
+    const gallery = document.getElementById('gallery');
     const panels = document.querySelectorAll('.panel');
+    const bottomProject = document.getElementById('bottom-project');
     const closeBtn = document.getElementById('close-btn');
     const globalHeader = document.getElementById('global-header');
     let isAnimating = false;
     let currentObserver = null;
 
-    function attachObservers(activePanel) {
-        if (currentObserver) {
-            currentObserver.disconnect();
-        }
+    function attachObservers(activeContainer) {
+        if (currentObserver) currentObserver.disconnect();
         
         currentObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+                if (entry.isIntersecting) { entry.target.classList.add('visible'); }
             });
-        }, { 
-            root: activePanel, 
-            rootMargin: '100px 0px -5% 0px', 
-            threshold: 0 
-        });
+        }, { root: activeContainer, rootMargin: '100px 0px -5% 0px', threshold: 0 });
 
-        activePanel.querySelectorAll('.reveal-img, .reveal-video, .reveal-text').forEach(el => { 
+        activeContainer.querySelectorAll('.reveal-img, .reveal-video, .reveal-text').forEach(el => { 
             currentObserver.observe(el); 
             const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight) {
-                el.classList.add('visible');
-            }
+            if (rect.top < window.innerHeight) { el.classList.add('visible'); }
         });
     }
 
@@ -499,6 +626,9 @@
         isAnimating = true;
 
         globalHeader.classList.add('hidden');
+        
+        // Hide Bottom Bar gracefully
+        bottomProject.style.transform = 'translateY(100%)';
 
         panels.forEach(panel => {
             if (panel !== clickedPanel) {
@@ -521,17 +651,68 @@
         }, 1000);
     }
 
+    // New: Stunning non-AI click wave particles
+    function openBottomProject(event) {
+        if (isAnimating || bottomProject.classList.contains('active')) return;
+        
+        const clickWave = document.getElementById('bp-click-wave');
+        const rect = bottomProject.getBoundingClientRect();
+        
+        // Get precise click position relative to the element
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        
+        clickWave.style.left = `${x}px`;
+        clickWave.style.top = `${y}px`;
+        
+        // Use a wide size for strong bloom from click
+        const size = Math.max(rect.width, rect.height) * 2;
+        clickWave.style.width = `${size}px`;
+        clickWave.style.height = `${size}px`;
+        
+        clickWave.classList.add('active');
+        
+        isAnimating = true;
+
+        // Hide main panels pushing them vertical out
+        globalHeader.classList.add('hidden');
+        gallery.style.transform = 'translateY(-10vh)'; /* Small vertical push */
+        gallery.style.opacity = '0';
+
+        panels.forEach(panel => {
+            panel.style.opacity = "0";
+            panel.style.pointerEvents = "none";
+        });
+
+        bottomProject.classList.remove('hover-target');
+        document.body.classList.remove('hovering-mode');
+        
+        // Stunning reveal: Expansion from bottom
+        bottomProject.classList.add('active');
+        closeBtn.classList.add('visible');
+
+        setTimeout(() => { 
+            gallery.style.display = 'none'; /* Totally remove from layout */
+            attachObservers(bottomProject);
+            clickWave.classList.remove('active'); /* Reset */
+            isAnimating = false; 
+        }, 1200);
+    }
+
     function closeAll() {
         if (isAnimating) return;
         isAnimating = true;
 
         globalHeader.classList.remove('hidden');
-        
         pauseAllVideos();
-
         if (currentObserver) currentObserver.disconnect();
         
         document.querySelectorAll('.reveal-img, .reveal-video, .reveal-text').forEach(el => el.classList.remove('visible'));
+
+        // Reset main vertical panels
+        gallery.style.display = 'flex'; /* Restore */
+        gallery.style.transform = 'translateY(0)';
+        gallery.style.opacity = '1';
 
         panels.forEach(panel => {
             panel.classList.remove('active');
@@ -539,9 +720,15 @@
             panel.style.flex = ""; 
             panel.style.opacity = "1";
             panel.style.pointerEvents = "auto";
-            
             setTimeout(() => { panel.scrollTop = 0; }, 800);
         });
+
+        // Reset bottom project
+        bottomProject.classList.remove('active');
+        bottomProject.classList.add('hover-target');
+        bottomProject.style.transform = 'translateY(0)';
+        
+        setTimeout(() => { bottomProject.scrollTop = 0; }, 800);
 
         closeBtn.classList.remove('visible');
         setTimeout(() => { isAnimating = false; }, 1200);
