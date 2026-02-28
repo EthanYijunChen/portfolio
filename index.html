@@ -48,7 +48,20 @@
         #global-header.hidden { opacity: 0; transform: translateY(-40px); pointer-events: none; }
 
         .header-content { max-width: 800px; }
-        .author-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 2rem; opacity: 0.9; }
+        
+        /* 优化点 1：首页名字字体改为细长、高挑、优雅的比例 */
+        .author-name { 
+            font-family: 'Cinzel', serif; 
+            font-weight: 400; 
+            font-size: 1.6rem; 
+            letter-spacing: 0.3em; 
+            text-transform: uppercase; 
+            margin-bottom: 2rem; 
+            opacity: 0.9; 
+            transform: scaleY(1.15); /* 微调 Y 轴缩放，拉伸出高级的细长感 */
+            display: inline-block;
+        }
+
         .author-statement { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 2.2rem; line-height: 1.3; margin-bottom: 1.5rem; color: rgba(255, 255, 255, 0.95); }
         .author-meta { font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); display: flex; justify-content: center; align-items: center; gap: 1.2rem; }
         .author-meta .divider { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: #ff3333; }
@@ -92,7 +105,6 @@
         .panel:hover:not(.active) { flex: 1.3; filter: brightness(1) contrast(1.1) grayscale(0%); }
         .panel.active { flex: 100 !important; cursor: none; overflow-y: auto; overflow-x: hidden; filter: brightness(1) contrast(1) grayscale(0%) !important; }
 
-        /* Modified: Raised the original text so it is not blocked by the bottom bar */
         .panel-cover {
             position: absolute; bottom: calc(12vh + 4rem); left: 3rem; right: 3rem; z-index: 2;
             display: flex; flex-direction: column; align-items: flex-start;
@@ -107,29 +119,28 @@
         /* ================= FOURTH PROJECT (BOTTOM BAR & STUNNING FEEDBACK) ================= */
         #bottom-project {
             position: fixed; bottom: 0; left: 0; width: 100vw; height: 12vh;
-            background: rgba(10, 10, 31, 0.95); /* Deep purple blue (from image) */
+            background: rgba(10, 10, 31, 0.95);
             backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(135, 135, 255, 0.2); /* Bright purple border */
+            border-top: 1px solid rgba(135, 135, 255, 0.2); 
             z-index: 90; display: flex; align-items: center; justify-content: center;
             overflow: hidden; cursor: none;
             transition: height 0.8s cubic-bezier(0.85, 0, 0.15, 1), transform 0.8s cubic-bezier(0.85, 0, 0.15, 1), background 0.8s ease;
         }
 
-        /* Abstract Home Feedback: Particle Grid & Glint */
         #bottom-project::before, #bottom-project::after {
             content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
             opacity: 0; transition: opacity 1s ease;
         }
         #bottom-project::before {
-            background: radial-gradient(circle at 50% 150%, rgba(135, 135, 255, 0.4) 0%, rgba(10, 10, 31, 0) 70%); /* Strong outward purple bloom */
+            background: radial-gradient(circle at 50% 150%, rgba(135, 135, 255, 0.4) 0%, rgba(10, 10, 31, 0) 70%); 
         }
         #bottom-project::after {
-            background-image: radial-gradient(rgba(135, 135, 255, 0.2) 1px, transparent 1px); /* Bright purple particle grid */
+            background-image: radial-gradient(rgba(135, 135, 255, 0.2) 1px, transparent 1px); 
             background-size: 20px 20px;
         }
 
         #bottom-project:hover:not(.active)::before, #bottom-project:hover:not(.active)::after { opacity: 1; }
-        #bottom-project:hover:not(.active) { height: 18vh; background: #1A1A40; /* Lighter purple from image */ }
+        #bottom-project:hover:not(.active) { height: 18vh; background: #1A1A40; }
 
         .bp-preview {
             position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center;
@@ -144,7 +155,6 @@
             transition: letter-spacing 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), text-shadow 0.8s ease;
         }
         
-        /* Stunning flow glint for title */
         #bottom-project:hover:not(.active) .bp-title {
             letter-spacing: 0.5em; transform: translateY(-5px);
             text-shadow: 0 0 10px rgba(135, 135, 255, 0.8), 0 0 20px rgba(135, 135, 255, 0.4);
@@ -161,7 +171,6 @@
 
         #bottom-project:hover:not(.active) .bp-subtitle { opacity: 1; transform: translateY(0) scale(1); }
 
-        /* Click Wave Particle (non-AI) */
         .bp-click-wave {
             position: absolute; border: 2px solid rgba(135, 135, 255, 0.8);
             border-radius: 50%; pointer-events: none; z-index: 5;
@@ -170,12 +179,9 @@
         }
         .bp-click-wave.active { transform: translate(-50%, -50%) scale(1); opacity: 0; }
 
-
-        /* Active State of Bottom Project: Deep Purple Theme Content */
         #bottom-project.active { height: 100vh; background: #111133; z-index: 150; border-top-color: transparent; overflow-y: auto; overflow-x: hidden; }
         #bottom-project.active .bp-preview { opacity: 0; transform: translateY(-40px); }
 
-        /* Specific container for the bottom project's content */
         #bp-content-container {
             width: 100vw; min-height: 100vh; padding: 0; position: absolute; top: 0; left: 0; z-index: 2;
             opacity: 0; visibility: hidden; display: flex; flex-direction: column;
@@ -184,15 +190,11 @@
         #bottom-project.active #bp-content-container { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.6s, visibility 0s 0s; }
 
 
-        /* ================= UNIVERSAL CONTENT STYLES (PURPLE THEME) ================= */
-        /* Editorial Section specific for Purple Theme: Text is mostly bright purple from image */
+        /* ================= UNIVERSAL CONTENT STYLES ================= */
         #bp-content-container .editorial-text, 
         #bp-content-container .editorial-text h3,
         #bp-content-container .editorial-text .role-meta {
             color: rgba(135, 135, 255, 0.9);
-        }
-        #bp-content-container .hero-massive-title {
-            mix-blend-mode: luminosity; color: rgba(135, 135, 255, 0.6);
         }
 
         .content-container {
@@ -212,20 +214,38 @@
         .panel[data-theme="cognitive"] .hero-massive-title { font-size: 16vw; font-weight: 300; font-style: italic; }
         .panel[data-theme="projection"] .hero-massive-title { font-family: 'Inter', sans-serif; font-size: 9.5vw; font-weight: 300; line-height: 0.9; text-transform: uppercase; letter-spacing: -0.04em; top: 58%; }
 
-        /* Critical: HERO MEDIA WRAPPER for Purple Theme: Contain Images, Fill Background */
-        #bp-content-container .hero-media-wrapper { width: 55vw; height: 75vh; }
-        #bp-content-container .hero-media-wrapper img { object-fit: contain; } /* No cropping, original aspect */
+        /* 优化点 2：专属项目四的非对称排版，彻底解决文字遮挡图片的问题 */
+        .bp-custom-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8vw;
+        }
+        #bp-content-container .bp-custom-hero .hero-massive-title {
+            position: relative; 
+            top: auto; left: auto; transform: none;
+            text-align: left;
+            mix-blend-mode: normal; 
+            color: rgba(135, 135, 255, 0.95);
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3); /* 增加一点阴影使其有立体层级感 */
+            flex-shrink: 0; 
+        }
+        #bp-content-container .bp-custom-hero .hero-media-wrapper {
+            width: 48vw; 
+            height: 75vh;
+            margin-left: 5vw;
+        }
+        #bp-content-container .bp-custom-hero .hero-media-wrapper img { object-fit: contain; } 
+        #bp-content-container .bp-custom-hero .hero-media-wrapper::after { background: #111133; } 
 
         .hero-media-wrapper { width: 55vw; height: 75vh; position: relative; overflow: hidden; }
         .hero-media-wrapper::after {
             content: ''; position: absolute; inset: 0; background: #050505; z-index: 2;
             transform-origin: top; transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1) 0.5s;
         }
-        #bp-content-container .hero-media-wrapper::after { background: #111133; } /* Purple hero reveal */
-
+        
         .panel.active .hero-media-wrapper::after, #bottom-project.active .hero-media-wrapper::after { transform: scaleY(0); }
         .hero-media-wrapper img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 2s ease; }
-        
         .panel.active .hero-media-wrapper img, #bottom-project.active .hero-media-wrapper img { transform: scale(1); }
 
         .editorial-section { padding: 20vh 8vw; position: relative; display: flex; flex-direction: column; gap: 20vh; }
@@ -245,13 +265,12 @@
             content: ''; position: absolute; inset: 0; background: #050505; z-index: 2;
             transform-origin: right; transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
         }
-        #bp-content-container .reveal-img::after { background: #111133; } /* Purple section reveal */
+        #bp-content-container .reveal-img::after { background: #111133; } 
 
         .reveal-img.visible::after { transform: scaleX(0); }
         .reveal-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.05); transition: transform 1.4s ease; }
         
-        /* Critical: Keep images original aspect ratio, fill background with purple */
-        #bp-content-container .reveal-img img { object-fit: contain; } /* No cropping, original aspect */
+        #bp-content-container .reveal-img img { object-fit: contain; } 
 
         .reveal-img.visible img { transform: scale(1); }
         
@@ -259,7 +278,6 @@
         .size-wide { height: 50vh; width: 110%; margin-left: -5%; }
         .size-square { height: 50vh; width: 100%; }
 
-        /* Special Grid for the 4th project */
         .dual-img-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; width: 100%; }
         .dual-img-grid .reveal-img:nth-child(1) { transform: translateY(80px); }
 
@@ -325,13 +343,26 @@
             .size-tall { height: 60vh; }
             .size-wide { height: 35vh; }
             
-            .hero-massive-title { font-size: 11vw; top: 60%; }
-            #bp-content-container .hero-massive-title { top: 60%; }
-            #bp-content-container .hero-media-wrapper { width: 80vw; height: 50vh; }
-            
             .bp-title { font-size: 1rem; letter-spacing: 0.15em; }
             .bp-subtitle { display: none; }
             .panel-cover { bottom: calc(10vh + 2rem); }
+            
+            /* 项目四响应式覆盖：手机端优雅地上下堆叠 */
+            .bp-custom-hero {
+                flex-direction: column;
+                justify-content: center;
+                padding: 0;
+            }
+            #bp-content-container .bp-custom-hero .hero-massive-title {
+                text-align: center;
+                margin-bottom: 4vh;
+                font-size: 14vw !important;
+            }
+            #bp-content-container .bp-custom-hero .hero-media-wrapper {
+                width: 80vw;
+                height: 50vh;
+                margin-left: 0;
+            }
         }
     </style>
 </head>
@@ -487,8 +518,8 @@
     </div>
 
     <div id="bp-content-container">
-        <div class="hero-section">
-            <div class="hero-massive-title" style="font-family: 'Syne', sans-serif; font-size: 11vw; font-weight: 800; letter-spacing: -0.02em;">Hybrid<br>Joy</div>
+        <div class="hero-section bp-custom-hero">
+            <div class="hero-massive-title" style="font-family: 'Syne', sans-serif; font-size: 8vw; font-weight: 800; letter-spacing: -0.02em;">Hybrid<br>Joy</div>
             <div class="hero-media-wrapper">
                 <img src="images/hybrid-img1.jpg" alt="Hybrid Joy Concept">
             </div>
@@ -627,7 +658,6 @@
 
         globalHeader.classList.add('hidden');
         
-        // Hide Bottom Bar gracefully
         bottomProject.style.transform = 'translateY(100%)';
 
         panels.forEach(panel => {
@@ -651,21 +681,18 @@
         }, 1000);
     }
 
-    // New: Stunning non-AI click wave particles
     function openBottomProject(event) {
         if (isAnimating || bottomProject.classList.contains('active')) return;
         
         const clickWave = document.getElementById('bp-click-wave');
         const rect = bottomProject.getBoundingClientRect();
         
-        // Get precise click position relative to the element
         const x = event.clientX - rect.left;
         const y = event.clientY - rect.top;
         
         clickWave.style.left = `${x}px`;
         clickWave.style.top = `${y}px`;
         
-        // Use a wide size for strong bloom from click
         const size = Math.max(rect.width, rect.height) * 2;
         clickWave.style.width = `${size}px`;
         clickWave.style.height = `${size}px`;
@@ -674,9 +701,8 @@
         
         isAnimating = true;
 
-        // Hide main panels pushing them vertical out
         globalHeader.classList.add('hidden');
-        gallery.style.transform = 'translateY(-10vh)'; /* Small vertical push */
+        gallery.style.transform = 'translateY(-10vh)'; 
         gallery.style.opacity = '0';
 
         panels.forEach(panel => {
@@ -687,14 +713,13 @@
         bottomProject.classList.remove('hover-target');
         document.body.classList.remove('hovering-mode');
         
-        // Stunning reveal: Expansion from bottom
         bottomProject.classList.add('active');
         closeBtn.classList.add('visible');
 
         setTimeout(() => { 
-            gallery.style.display = 'none'; /* Totally remove from layout */
+            gallery.style.display = 'none'; 
             attachObservers(bottomProject);
-            clickWave.classList.remove('active'); /* Reset */
+            clickWave.classList.remove('active'); 
             isAnimating = false; 
         }, 1200);
     }
@@ -709,8 +734,7 @@
         
         document.querySelectorAll('.reveal-img, .reveal-video, .reveal-text').forEach(el => el.classList.remove('visible'));
 
-        // Reset main vertical panels
-        gallery.style.display = 'flex'; /* Restore */
+        gallery.style.display = 'flex'; 
         gallery.style.transform = 'translateY(0)';
         gallery.style.opacity = '1';
 
@@ -723,7 +747,6 @@
             setTimeout(() => { panel.scrollTop = 0; }, 800);
         });
 
-        // Reset bottom project
         bottomProject.classList.remove('active');
         bottomProject.classList.add('hover-target');
         bottomProject.style.transform = 'translateY(0)';
