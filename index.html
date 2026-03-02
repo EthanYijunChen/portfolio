@@ -49,7 +49,6 @@
 
         .header-content { max-width: 800px; }
         
-        /* 优化点 1：首页名字字体改为细长、高挑、优雅的比例 */
         .author-name { 
             font-family: 'Cinzel', serif; 
             font-weight: 400; 
@@ -58,13 +57,12 @@
             text-transform: uppercase; 
             margin-bottom: 2rem; 
             opacity: 0.9; 
-            transform: scaleY(1.15); /* 微调 Y 轴缩放，拉伸出高级的细长感 */
+            transform: scaleY(1.15); 
             display: inline-block;
         }
 
         .author-statement { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 2.2rem; line-height: 1.3; margin-bottom: 1.5rem; color: rgba(255, 255, 255, 0.95); }
-        .author-meta { font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); display: flex; justify-content: center; align-items: center; gap: 1.2rem; }
-        .author-meta .divider { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: #ff3333; }
+        .author-meta { font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.8rem; }
 
         #close-btn {
             position: fixed; top: 2.5rem; right: 2.5rem; z-index: 1000;
@@ -116,7 +114,6 @@
         .cover-meta { font-family: 'Inter', sans-serif; margin-top: 1.5rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transform: translateY(10px); transition: opacity 0.4s ease, transform 0.4s ease; }
         .panel:hover .cover-meta { opacity: 0.8; transform: translateY(0); }
 
-        /* ================= FOURTH PROJECT (BOTTOM BAR & STUNNING FEEDBACK) ================= */
         #bottom-project {
             position: fixed; bottom: 0; left: 0; width: 100vw; height: 12vh;
             background: rgba(10, 10, 31, 0.95);
@@ -190,7 +187,6 @@
         #bottom-project.active #bp-content-container { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.6s, visibility 0s 0s; }
 
 
-        /* ================= UNIVERSAL CONTENT STYLES ================= */
         #bp-content-container .editorial-text, 
         #bp-content-container .editorial-text h3,
         #bp-content-container .editorial-text .role-meta {
@@ -214,7 +210,6 @@
         .panel[data-theme="cognitive"] .hero-massive-title { font-size: 16vw; font-weight: 300; font-style: italic; }
         .panel[data-theme="projection"] .hero-massive-title { font-family: 'Inter', sans-serif; font-size: 9.5vw; font-weight: 300; line-height: 0.9; text-transform: uppercase; letter-spacing: -0.04em; top: 58%; }
 
-        /* 优化点 2：专属项目四的非对称排版，彻底解决文字遮挡图片的问题 */
         .bp-custom-hero {
             display: flex;
             align-items: center;
@@ -227,7 +222,7 @@
             text-align: left;
             mix-blend-mode: normal; 
             color: rgba(135, 135, 255, 0.95);
-            text-shadow: 0 4px 20px rgba(0,0,0,0.3); /* 增加一点阴影使其有立体层级感 */
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3); 
             flex-shrink: 0; 
         }
         #bp-content-container .bp-custom-hero .hero-media-wrapper {
@@ -347,7 +342,6 @@
             .bp-subtitle { display: none; }
             .panel-cover { bottom: calc(10vh + 2rem); }
             
-            /* 项目四响应式覆盖：手机端优雅地上下堆叠 */
             .bp-custom-hero {
                 flex-direction: column;
                 justify-content: center;
@@ -375,11 +369,10 @@
 
 <header id="global-header">
     <div class="header-content">
-        <h1 class="author-name">[ Yijun Chen ]</h1>
-        <p class="author-statement">Exploring the intellectual trajectory between emerging technologies, interactive narratives, and cultural heritage.</p>
+        <h1 class="author-name">Yijun Chen</h1>
+        <p class="author-statement">Reformatting Silence:<br>Media Interventions at the Margins of Culture and Cognition</p>
         <div class="author-meta">
-            <span>B.S. Integrated Design & Media, NYU</span>
-            <span class="divider">/</span>
+            <span>Transfer Applicant | Fall 2026</span>
             <span>Critical Making & Media Arts</span>
         </div>
     </div>
