@@ -199,7 +199,7 @@
             height: 100vh; 
             display: flex; 
             align-items: center; 
-            justify-content: flex-end; 
+            justify-content: flex-end;
             position: relative; 
             overflow: hidden; 
             padding: 0 10vw;
@@ -212,6 +212,7 @@
             z-index: 1; 
             overflow: hidden;
             margin-right: 2vw;
+            border-radius: 4px;
         }
         .hero-media-wrapper::after {
             content: ''; position: absolute; inset: 0; background: #050505; z-index: 2;
@@ -223,18 +224,16 @@
 
         .hero-massive-title {
             position: absolute; 
-            left: 8vw; 
+            left: 8vw;
             top: 50%; 
             font-size: 11vw; 
             line-height: 0.85; 
             text-align: left; 
             z-index: 10; 
             pointer-events: none; 
-            mix-blend-mode: normal; 
+            mix-blend-mode: normal;
             color: #fff;
-            
             text-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 2px 10px rgba(0,0,0,0.5); 
-            
             opacity: 0;
             clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
             transform: translateY(-30%) skewY(3deg); 
@@ -248,7 +247,7 @@
         .hero-section.visible .hero-massive-title {
             opacity: 1;
             clip-path: polygon(0 -20%, 100% -20%, 100% 120%, 0 120%);
-            transform: translateY(-50%) skewY(0deg); 
+            transform: translateY(-50%) skewY(0deg);
         }
 
         .bp-custom-hero { display: flex; align-items: center; justify-content: space-between; padding: 0 8vw; }
@@ -256,7 +255,7 @@
             position: relative; top: auto; left: auto; text-align: left;
             mix-blend-mode: normal; color: rgba(135, 135, 255, 0.95);
             text-shadow: 0 4px 20px rgba(0,0,0,0.3); flex-shrink: 0; 
-            transform: translateY(40px) skewY(2deg); 
+            transform: translateY(40px) skewY(2deg);
         }
         .hero-section.visible #bp-content-container .bp-custom-hero .hero-massive-title { transform: translateY(0) skewY(0deg); }
         #bp-content-container .bp-custom-hero .hero-media-wrapper { width: 48vw; height: 75vh; margin-left: 5vw; margin-right: 0; }
@@ -275,7 +274,7 @@
         .panel[data-theme="instruments"] .editorial-text h3 { font-family: 'Cinzel', serif; font-weight: 500; }
         .panel[data-theme="projection"] .editorial-text h3 { font-family: 'Inter', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: -0.02em; }
 
-        .reveal-img { position: relative; overflow: hidden; }
+        .reveal-img { position: relative; overflow: hidden; border-radius: 4px; }
         .reveal-img::after {
             content: ''; position: absolute; inset: 0; background: #050505; z-index: 2;
             transform-origin: right; transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
@@ -314,11 +313,20 @@
         .reveal-video video { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 1; outline: none; border: none; }
 
         .reveal-video.top-video {
-            margin-top: 0; margin-left: 0; width: 100vw; height: 100vh; border-radius: 0; flex-shrink: 0;
+            margin-top: 12vh; 
+            margin-left: 8vw; 
+            width: 84vw; 
+            height: 76vh; 
+            border-radius: 4px; 
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 100px rgba(0,0,0,0.4) inset;
             transition: width 1.2s cubic-bezier(0.77, 0, 0.175, 1), height 1.2s cubic-bezier(0.77, 0, 0.175, 1), 
                         margin-left 1.2s cubic-bezier(0.77, 0, 0.175, 1), margin-top 1.2s cubic-bezier(0.77, 0, 0.175, 1), 
-                        margin-bottom 1.2s cubic-bezier(0.77, 0, 0.175, 1), border-radius 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+                        margin-bottom 1.2s cubic-bezier(0.77, 0, 0.175, 1), border-radius 1.2s cubic-bezier(0.77, 0, 0.175, 1),
+                        border-color 1.2s ease, box-shadow 1.2s ease;
         }
+        
         .reveal-video.top-video::after {
             transform-origin: bottom; 
             transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1) 0.15s; 
@@ -332,7 +340,9 @@
         .reveal-video.top-video.visible video { transform: scale(1); }
 
         .reveal-video.top-video.is-playing {
-            width: 84vw; margin-left: 8vw; height: 47.25vw; margin-top: 8vh; margin-bottom: 4vh; border-radius: 4px;
+            width: 84vw; margin-left: 8vw; height: 47.25vw; margin-top: 12vh; margin-bottom: 6vh; border-radius: 6px;
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
         }
 
         .video-overlay {
@@ -369,8 +379,8 @@
             .reveal-video { margin-left: -8vw; width: 100vw; height: 60vh; }
             .reveal-video.is-playing { height: 50vw; } 
             
-            .reveal-video.top-video { margin-left: 0; width: 100vw; height: 100vh; margin-top: 0; }
-            .reveal-video.top-video.is-playing { width: 100vw; margin-left: 0; height: 56.25vw; margin-top: 10vh; margin-bottom: 5vh; border-radius: 0; }
+            .reveal-video.top-video { margin-left: 5vw; width: 90vw; height: 70vh; margin-top: 15vh; border-radius: 4px; }
+            .reveal-video.top-video.is-playing { width: 90vw; margin-left: 5vw; height: 50.625vw; margin-top: 15vh; margin-bottom: 5vh; border-radius: 4px; }
 
             #global-header { padding: 3rem 2rem; height: auto; pointer-events: none; }
             .author-statement { font-size: 1.5rem; }
